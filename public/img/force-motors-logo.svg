@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220" width="200" height="220">
+  <!-- Circle -->
+  <circle cx="100" cy="70" r="58" fill="none" stroke="#2563EB" stroke-width="6"/>
+  <!-- Inner circle -->
+  <circle cx="100" cy="70" r="48" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+  <!-- Stylized F letter -->
+  <text x="100" y="92" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="72" font-style="italic" fill="#2563EB">F</text>
+  <!-- FORCE text -->
+  <text x="100" y="165" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="42" fill="#2563EB" letter-spacing="4">FORCE</text>
+  <!-- Line under FORCE -->
+  <line x1="20" y1="175" x2="180" y2="175" stroke="#2563EB" stroke-width="2.5"/>
+  <!-- MOTORS text -->
+  <text x="100" y="198" text-anchor="middle" font-family="Arial, sans-serif" font-weight="600" font-size="24" fill="#2563EB" letter-spacing="8">MOTORS</text>
+</svg>

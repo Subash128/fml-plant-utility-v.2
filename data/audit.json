@@ -1,0 +1,38 @@
+[
+  {
+    "id": "aa8fbd33-0f64-40bf-9cbe-9f2b2d5b4de2",
+    "timestamp": "2026-03-31T14:34:13.313Z",
+    "action": "SYSTEM_START",
+    "user": {
+      "username": "system"
+    },
+    "details": {
+      "environment": "development"
+    },
+    "ip": "unknown"
+  },
+  {
+    "id": "a3ae8ec4-12d4-417c-bd9c-31e9125846fe",
+    "timestamp": "2026-03-31T14:37:45.327Z",
+    "action": "LOGIN_SUCCESS",
+    "user": {
+      "id": 1,
+      "username": "admin",
+      "role": "viewer"
+    },
+    "details": {},
+    "ip": "::1"
+  },
+  {
+    "id": "0a7c9e8a-ad2a-401c-a675-9e6a26b68103",
+    "timestamp": "2026-03-31T14:50:18.128Z",
+    "action": "LOGIN_SUCCESS",
+    "user": {
+      "id": 2,
+      "username": "dataentry",
+      "role": "entry"
+    },
+    "details": {},
+    "ip": "::1"
+  }
+]

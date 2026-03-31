@@ -1,0 +1,320 @@
+{
+  "2024-25": {
+    "year": "2024-25",
+    "label": "Solar Power Generation",
+    "unit": "kWh",
+    "records": [
+      {
+        "sno": 1,
+        "month": "Apr-24",
+        "monthly_import": 0,
+        "monthly_export": 0,
+        "total_generation": 0,
+        "remarks": ""
+      },
+      {
+        "sno": 2,
+        "month": "May-24",
+        "monthly_import": 0,
+        "monthly_export": 0,
+        "total_generation": 0,
+        "remarks": ""
+      },
+      {
+        "sno": 3,
+        "month": "Jun-24",
+        "monthly_import": 0,
+        "monthly_export": 0,
+        "total_generation": 0,
+        "remarks": ""
+      },
+      {
+        "sno": 4,
+        "month": "Jul-24",
+        "monthly_import": 0,
+        "monthly_export": 0,
+        "total_generation": 0,
+        "remarks": ""
+      },
+      {
+        "sno": 5,
+        "month": "Aug-24",
+        "monthly_import": 0,
+        "monthly_export": 0,
+        "total_generation": 0,
+        "remarks": ""
+      },
+      {
+        "sno": 6,
+        "month": "Sep-24",
+        "monthly_import": 0,
+        "monthly_export": 0,
+        "total_generation": 0,
+        "remarks": ""
+      },
+      {
+        "sno": 7,
+        "month": "Oct-24",
+        "monthly_import": 0,
+        "monthly_export": 0,
+        "total_generation": 0,
+        "remarks": ""
+      },
+      {
+        "sno": 8,
+        "month": "Nov-24",
+        "monthly_import": 0,
+        "monthly_export": 0,
+        "total_generation": 0,
+        "remarks": ""
+      },
+      {
+        "sno": 9,
+        "month": "Dec-24",
+        "monthly_import": 0,
+        "monthly_export": 0,
+        "total_generation": 0,
+        "remarks": ""
+      },
+      {
+        "sno": 10,
+        "month": "Jan-25",
+        "monthly_import": 0,
+        "monthly_export": 0,
+        "total_generation": 0,
+        "remarks": ""
+      },
+      {
+        "sno": 11,
+        "month": "Feb-25",
+        "monthly_import": 0,
+        "monthly_export": 0,
+        "total_generation": 0,
+        "remarks": ""
+      },
+      {
+        "sno": 12,
+        "month": "Mar-25",
+        "monthly_import": 0,
+        "monthly_export": 0,
+        "total_generation": 0,
+        "remarks": ""
+      }
+    ],
+    "total_import": 0,
+    "total_export": 0,
+    "total_generation": 0
+  },
+  "2025-26": {
+    "year": "2025-26",
+    "label": "Solar Power Generation",
+    "unit": "kWh",
+    "records": [
+      {
+        "sno": 1,
+        "month": "Apr-25",
+        "monthly_import": 48366,
+        "monthly_export": 24792,
+        "total_generation": 73158,
+        "remarks": ""
+      },
+      {
+        "sno": 2,
+        "month": "May-25",
+        "monthly_import": 42820,
+        "monthly_export": 20700,
+        "total_generation": 63520,
+        "remarks": ""
+      },
+      {
+        "sno": 3,
+        "month": "Jun-25",
+        "monthly_import": 44195,
+        "monthly_export": 18006,
+        "total_generation": 62201,
+        "remarks": ""
+      },
+      {
+        "sno": 4,
+        "month": "Jul-25",
+        "monthly_import": 46886,
+        "monthly_export": 18702,
+        "total_generation": 65588,
+        "remarks": ""
+      },
+      {
+        "sno": 5,
+        "month": "Aug-25",
+        "monthly_import": 39492,
+        "monthly_export": 27438,
+        "total_generation": 66930,
+        "remarks": ""
+      },
+      {
+        "sno": 6,
+        "month": "Sep-25",
+        "monthly_import": 41764,
+        "monthly_export": 20364,
+        "total_generation": 62128,
+        "remarks": ""
+      },
+      {
+        "sno": 7,
+        "month": "Oct-25",
+        "monthly_import": 31156,
+        "monthly_export": 20500,
+        "total_generation": 51656,
+        "remarks": "Due to HT Meter issue we have taken export KWH readings from check meter installed in our substation. From Total generation export reading subtracted and Solar KWH used in premises is calculated. (41.89-2.17*5000=10850 KWH)"
+      },
+      {
+        "sno": 8,
+        "month": "Nov-25",
+        "monthly_import": 31410,
+        "monthly_export": 10850,
+        "total_generation": 42260,
+        "remarks": "Due to HT meter issue we have taken export KWH readings from check meter installed in our substation. From Total generation export reading subtracted and Solar KWH used in premises is calculated. (44.06-41.89=2.17*5000=10850 KWH)"
+      },
+      {
+        "sno": 9,
+        "month": "Dec-25",
+        "monthly_import": 30267,
+        "monthly_export": 16128,
+        "total_generation": 46395,
+        "remarks": ""
+      },
+      {
+        "sno": 10,
+        "month": "Jan-26",
+        "monthly_import": 37105,
+        "monthly_export": 12198,
+        "total_generation": 49303,
+        "remarks": ""
+      },
+      {
+        "sno": 11,
+        "month": "Feb-26",
+        "monthly_import": 0,
+        "monthly_export": 0,
+        "total_generation": 0,
+        "remarks": ""
+      },
+      {
+        "sno": 12,
+        "month": "Mar-26",
+        "monthly_import": 0,
+        "monthly_export": 0,
+        "total_generation": 0,
+        "remarks": ""
+      }
+    ],
+    "total_import": 393461,
+    "total_export": 189678,
+    "total_generation": 583139
+  },
+  "2026-27": {
+    "year": "2026-27",
+    "label": "Solar Power Generation",
+    "unit": "kWh",
+    "records": [
+      {
+        "sno": 1,
+        "month": "Apr-26",
+        "monthly_import": 25000,
+        "monthly_export": 10000,
+        "total_generation": 35000,
+        "remarks": ""
+      },
+      {
+        "sno": 2,
+        "month": "May-26",
+        "monthly_import": 0,
+        "monthly_export": 0,
+        "total_generation": 0,
+        "remarks": ""
+      },
+      {
+        "sno": 3,
+        "month": "Jun-26",
+        "monthly_import": 0,
+        "monthly_export": 0,
+        "total_generation": 0,
+        "remarks": ""
+      },
+      {
+        "sno": 4,
+        "month": "Jul-26",
+        "monthly_import": 0,
+        "monthly_export": 0,
+        "total_generation": 0,
+        "remarks": ""
+      },
+      {
+        "sno": 5,
+        "month": "Aug-26",
+        "monthly_import": 0,
+        "monthly_export": 0,
+        "total_generation": 0,
+        "remarks": ""
+      },
+      {
+        "sno": 6,
+        "month": "Sep-26",
+        "monthly_import": 0,
+        "monthly_export": 0,
+        "total_generation": 0,
+        "remarks": ""
+      },
+      {
+        "sno": 7,
+        "month": "Oct-26",
+        "monthly_import": 0,
+        "monthly_export": 0,
+        "total_generation": 0,
+        "remarks": ""
+      },
+      {
+        "sno": 8,
+        "month": "Nov-26",
+        "monthly_import": 0,
+        "monthly_export": 0,
+        "total_generation": 0,
+        "remarks": ""
+      },
+      {
+        "sno": 9,
+        "month": "Dec-26",
+        "monthly_import": 0,
+        "monthly_export": 0,
+        "total_generation": 0,
+        "remarks": ""
+      },
+      {
+        "sno": 10,
+        "month": "Jan-27",
+        "monthly_import": 0,
+        "monthly_export": 0,
+        "total_generation": 0,
+        "remarks": ""
+      },
+      {
+        "sno": 11,
+        "month": "Feb-27",
+        "monthly_import": 0,
+        "monthly_export": 0,
+        "total_generation": 0,
+        "remarks": ""
+      },
+      {
+        "sno": 12,
+        "month": "Mar-27",
+        "monthly_import": 0,
+        "monthly_export": 0,
+        "total_generation": 0,
+        "remarks": ""
+      }
+    ],
+    "total_import": 25000,
+    "total_export": 10000,
+    "total_generation": 35000
+  }
+}

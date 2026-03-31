@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Force Motors Ltd - Plant Utility & Operations Dashboard Login">
+    <title>Force Motors | Plant Utility Dashboard</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        .login-error {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #ef4444;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            margin-bottom: 16px;
+            display: none;
+            align-items: center;
+            gap: 8px;
+        }
+        .login-lockout {
+            background: rgba(245, 158, 11, 0.1);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            color: #f59e0b;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            margin-bottom: 16px;
+            display: none;
+            align-items: center;
+            gap: 8px;
+        }
+        .password-wrapper {
+            position: relative;
+        }
+        .password-toggle {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 1rem;
+            padding: 4px;
+        }
+        .login-footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            letter-spacing: 0.5px;
+        }
+        .login-footer .version {
+            margin-top: 4px;
+            color: var(--text-tertiary);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.65rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-grid"></div>
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <div class="login-container">
+        <div class="login-box">
+            <div class="login-logo">
+                <div class="plant-icon" style="background: transparent; box-shadow: none; animation: none;">
+                    <img src="/img/force-motors-logo.svg" alt="Force Motors" style="width: 100%; height: 100%; object-fit: contain;">
+                </div>
+                <h1>Force Motors Ltd</h1>
+                <div class="subtitle">Plant Utility Dashboard</div>
+                <div class="plant-name">Engine Assembly Plant, Chennai</div>
+            </div>
+
+            <div class="login-error" id="loginError">
+                <span>⚠️</span>
+                <span id="errorText">Invalid credentials</span>
+            </div>
+
+            <div class="login-lockout" id="loginLockout">
+                <span>🔒</span>
+                <span id="lockoutText">Account locked</span>
+            </div>
+
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" class="form-control" placeholder="Enter username" required autocomplete="username" maxlength="50">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="password" class="form-control" placeholder="Enter password" required autocomplete="current-password" maxlength="100">
+                        <button type="button" class="password-toggle" onclick="togglePassword()" aria-label="Toggle password visibility">👁️</button>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block" id="loginBtn">
+                    <span id="loginText">Sign In</span>
+                    <div class="spinner" id="loginSpinner" style="display:none;"></div>
+                </button>
+            </form>
+
+            <div class="login-footer">
+                <div>Authorized Personnel Only</div>
+                <div class="version">v2.0 • Secure Access</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Check if already logged in
+        const token = localStorage.getItem('fml_token');
+        if (token) {
+            try {
+                const payload = JSON.parse(atob(token.split('.')[1]));
+                const now = Math.floor(Date.now() / 1000);
+                if (payload.exp && payload.exp > now) {
+                    const user = JSON.parse(localStorage.getItem('fml_user') || '{}');
+                    if (user.role === 'viewer') window.location.href = '/dashboard.html';
+                    else if (user.role === 'entry') window.location.href = '/entry.html';
+                } else {
+                    // Token expired, clean up
+                    localStorage.removeItem('fml_token');
+                    localStorage.removeItem('fml_user');
+                }
+            } catch {
+                localStorage.removeItem('fml_token');
+                localStorage.removeItem('fml_user');
+            }
+        }
+
+        function togglePassword() {
+            const p = document.getElementById('password');
+            p.type = p.type === 'password' ? 'text' : 'password';
+        }
+
+        async function handleLogin(e) {
+            e.preventDefault();
+            const btn = document.getElementById('loginBtn');
+            const spinner = document.getElementById('loginSpinner');
+            const text = document.getElementById('loginText');
+            const errBox = document.getElementById('loginError');
+            const errText = document.getElementById('errorText');
+            const lockoutBox = document.getElementById('loginLockout');
+            const lockoutText = document.getElementById('lockoutText');
+
+            btn.disabled = true;
+            spinner.style.display = 'inline-block';
+            text.textContent = 'Signing in...';
+            errBox.style.display = 'none';
+            lockoutBox.style.display = 'none';
+
+            try {
+                const res = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        username: document.getElementById('username').value.trim(),
+                        password: document.getElementById('password').value
+                    })
+                });
+
+                const data = await res.json();
+
+                if (res.status === 429) {
+                    // Rate limited / account locked
+                    lockoutBox.style.display = 'flex';
+                    lockoutText.textContent = data.error || 'Too many attempts. Please try again later.';
+                    btn.disabled = false;
+                    spinner.style.display = 'none';
+                    text.textContent = 'Sign In';
+                    return;
+                }
+
+                if (!res.ok) throw new Error(data.error || 'Login failed');
+
+                localStorage.setItem('fml_token', data.token);
+                localStorage.setItem('fml_user', JSON.stringify(data.user));
+
+                text.textContent = 'Redirecting...';
+
+                setTimeout(() => {
+                    if (data.user.role === 'viewer') window.location.href = '/dashboard.html';
+                    else window.location.href = '/entry.html';
+                }, 500);
+            } catch (err) {
+                errBox.style.display = 'flex';
+                errText.textContent = err.message;
+                btn.disabled = false;
+                spinner.style.display = 'none';
+                text.textContent = 'Sign In';
+                // Clear password field on failure
+                document.getElementById('password').value = '';
+                document.getElementById('password').focus();
+            }
+        }
+    </script>
+</body>
+</html>

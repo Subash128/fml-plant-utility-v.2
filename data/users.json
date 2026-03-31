@@ -1,0 +1,18 @@
+[
+  {
+    "id": 1,
+    "username": "admin",
+    "password": "$2a$10$UtL8RF9XuDzyzdQmoTiC3uV3oPlPUfiRpJY2ciT0GsVvgFw3aswVm",
+    "role": "viewer",
+    "name": "Admin - Management",
+    "department": "Top Management"
+  },
+  {
+    "id": 2,
+    "username": "dataentry",
+    "password": "$2a$10$UaxY1Eh5Kr/ANQ94KvneDOcJJDsAJBVlrkb2LKn5uW0/wIFnC13ne",
+    "role": "entry",
+    "name": "Data Entry Operator",
+    "department": "Plant Operations"
+  }
+]

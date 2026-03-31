@@ -1,0 +1,545 @@
+{
+  "2024-25": {
+    "year": "2024-25",
+    "consumption_basis": {
+      "label": "TNEB Power and Solar Power percentage in terms of solar consumption",
+      "records": [
+        {
+          "sno": 1,
+          "month": "Apr-24",
+          "total_ab": 0,
+          "eb_pct": 0,
+          "solar_pct": 0
+        },
+        {
+          "sno": 2,
+          "month": "May-24",
+          "total_ab": 0,
+          "eb_pct": 0,
+          "solar_pct": 0
+        },
+        {
+          "sno": 3,
+          "month": "Jun-24",
+          "total_ab": 0,
+          "eb_pct": 0,
+          "solar_pct": 0
+        },
+        {
+          "sno": 4,
+          "month": "Jul-24",
+          "total_ab": 0,
+          "eb_pct": 0,
+          "solar_pct": 0
+        },
+        {
+          "sno": 5,
+          "month": "Aug-24",
+          "total_ab": 0,
+          "eb_pct": 0,
+          "solar_pct": 0
+        },
+        {
+          "sno": 6,
+          "month": "Sep-24",
+          "total_ab": 0,
+          "eb_pct": 0,
+          "solar_pct": 0
+        },
+        {
+          "sno": 7,
+          "month": "Oct-24",
+          "total_ab": 0,
+          "eb_pct": 0,
+          "solar_pct": 0
+        },
+        {
+          "sno": 8,
+          "month": "Nov-24",
+          "total_ab": 0,
+          "eb_pct": 0,
+          "solar_pct": 0
+        },
+        {
+          "sno": 9,
+          "month": "Dec-24",
+          "total_ab": 0,
+          "eb_pct": 0,
+          "solar_pct": 0
+        },
+        {
+          "sno": 10,
+          "month": "Jan-25",
+          "total_ab": 0,
+          "eb_pct": 0,
+          "solar_pct": 0
+        },
+        {
+          "sno": 11,
+          "month": "Feb-25",
+          "total_ab": 0,
+          "eb_pct": 0,
+          "solar_pct": 0
+        },
+        {
+          "sno": 12,
+          "month": "Mar-25",
+          "total_ab": 0,
+          "eb_pct": 0,
+          "solar_pct": 0
+        }
+      ]
+    },
+    "generation_basis": {
+      "label": "EB Green Energy and Solar Power percentage in terms of total solar generation",
+      "records": [
+        {
+          "sno": 1,
+          "month": "Apr-24",
+          "total_ab": 0,
+          "eb_pct": 0,
+          "solar_pct": 0
+        },
+        {
+          "sno": 2,
+          "month": "May-24",
+          "total_ab": 0,
+          "eb_pct": 0,
+          "solar_pct": 0
+        },
+        {
+          "sno": 3,
+          "month": "Jun-24",
+          "total_ab": 0,
+          "eb_pct": 0,
+          "solar_pct": 0
+        },
+        {
+          "sno": 4,
+          "month": "Jul-24",
+          "total_ab": 0,
+          "eb_pct": 0,
+          "solar_pct": 0
+        },
+        {
+          "sno": 5,
+          "month": "Aug-24",
+          "total_ab": 0,
+          "eb_pct": 0,
+          "solar_pct": 0
+        },
+        {
+          "sno": 6,
+          "month": "Sep-24",
+          "total_ab": 0,
+          "eb_pct": 0,
+          "solar_pct": 0
+        },
+        {
+          "sno": 7,
+          "month": "Oct-24",
+          "total_ab": 0,
+          "eb_pct": 0,
+          "solar_pct": 0
+        },
+        {
+          "sno": 8,
+          "month": "Nov-24",
+          "total_ab": 0,
+          "eb_pct": 0,
+          "solar_pct": 0
+        },
+        {
+          "sno": 9,
+          "month": "Dec-24",
+          "total_ab": 0,
+          "eb_pct": 0,
+          "solar_pct": 0
+        },
+        {
+          "sno": 10,
+          "month": "Jan-25",
+          "total_ab": 0,
+          "eb_pct": 0,
+          "solar_pct": 0
+        },
+        {
+          "sno": 11,
+          "month": "Feb-25",
+          "total_ab": 0,
+          "eb_pct": 0,
+          "solar_pct": 0
+        },
+        {
+          "sno": 12,
+          "month": "Mar-25",
+          "total_ab": 0,
+          "eb_pct": 0,
+          "solar_pct": 0
+        }
+      ]
+    }
+  },
+  "2025-26": {
+    "year": "2025-26",
+    "consumption_basis": {
+      "label": "TNEB Power and Solar Power percentage in terms of solar consumption",
+      "records": [
+        {
+          "sno": 1,
+          "month": "Apr-25",
+          "total_ab": 77345,
+          "eb_pct": 37,
+          "solar_pct": 63
+        },
+        {
+          "sno": 2,
+          "month": "May-25",
+          "total_ab": 75373,
+          "eb_pct": 43,
+          "solar_pct": 57
+        },
+        {
+          "sno": 3,
+          "month": "Jun-25",
+          "total_ab": 81336,
+          "eb_pct": 46,
+          "solar_pct": 54
+        },
+        {
+          "sno": 4,
+          "month": "Jul-25",
+          "total_ab": 79384,
+          "eb_pct": 41,
+          "solar_pct": 59
+        },
+        {
+          "sno": 5,
+          "month": "Aug-25",
+          "total_ab": 68659,
+          "eb_pct": 42,
+          "solar_pct": 58
+        },
+        {
+          "sno": 6,
+          "month": "Sep-25",
+          "total_ab": 84228,
+          "eb_pct": 50,
+          "solar_pct": 50
+        },
+        {
+          "sno": 7,
+          "month": "Oct-25",
+          "total_ab": 81504,
+          "eb_pct": 62,
+          "solar_pct": 38
+        },
+        {
+          "sno": 8,
+          "month": "Nov-25",
+          "total_ab": 78424,
+          "eb_pct": 60,
+          "solar_pct": 40
+        },
+        {
+          "sno": 9,
+          "month": "Dec-25",
+          "total_ab": 70173,
+          "eb_pct": 57,
+          "solar_pct": 43
+        },
+        {
+          "sno": 10,
+          "month": "Jan-26",
+          "total_ab": 70857,
+          "eb_pct": 48,
+          "solar_pct": 52
+        },
+        {
+          "sno": 11,
+          "month": "Feb-26",
+          "total_ab": 31519,
+          "eb_pct": 100,
+          "solar_pct": 0
+        },
+        {
+          "sno": 12,
+          "month": "Mar-26",
+          "total_ab": 0,
+          "eb_pct": 0,
+          "solar_pct": 0
+        }
+      ]
+    },
+    "generation_basis": {
+      "label": "EB Green Energy and Solar Power percentage in terms of total solar generation",
+      "records": [
+        {
+          "sno": 1,
+          "month": "Apr-25",
+          "total_ab": 102137,
+          "eb_pct": 28,
+          "solar_pct": 72
+        },
+        {
+          "sno": 2,
+          "month": "May-25",
+          "total_ab": 96073,
+          "eb_pct": 34,
+          "solar_pct": 66
+        },
+        {
+          "sno": 3,
+          "month": "Jun-25",
+          "total_ab": 99342,
+          "eb_pct": 37,
+          "solar_pct": 63
+        },
+        {
+          "sno": 4,
+          "month": "Jul-25",
+          "total_ab": 98086,
+          "eb_pct": 33,
+          "solar_pct": 67
+        },
+        {
+          "sno": 5,
+          "month": "Aug-25",
+          "total_ab": 96097,
+          "eb_pct": 30,
+          "solar_pct": 70
+        },
+        {
+          "sno": 6,
+          "month": "Sep-25",
+          "total_ab": 104592,
+          "eb_pct": 41,
+          "solar_pct": 59
+        },
+        {
+          "sno": 7,
+          "month": "Oct-25",
+          "total_ab": 102004,
+          "eb_pct": 49,
+          "solar_pct": 51
+        },
+        {
+          "sno": 8,
+          "month": "Nov-25",
+          "total_ab": 89274,
+          "eb_pct": 53,
+          "solar_pct": 47
+        },
+        {
+          "sno": 9,
+          "month": "Dec-25",
+          "total_ab": 86301,
+          "eb_pct": 46,
+          "solar_pct": 54
+        },
+        {
+          "sno": 10,
+          "month": "Jan-26",
+          "total_ab": 83055,
+          "eb_pct": 41,
+          "solar_pct": 59
+        },
+        {
+          "sno": 11,
+          "month": "Feb-26",
+          "total_ab": 31519,
+          "eb_pct": 100,
+          "solar_pct": 0
+        },
+        {
+          "sno": 12,
+          "month": "Mar-26",
+          "total_ab": 0,
+          "eb_pct": 0,
+          "solar_pct": 0
+        }
+      ]
+    }
+  },
+  "2026-27": {
+    "year": "2026-27",
+    "consumption_basis": {
+      "label": "TNEB Power and Solar Power percentage in terms of solar consumption",
+      "records": [
+        {
+          "sno": 1,
+          "month": "Apr-26",
+          "total_ab": 75000,
+          "eb_pct": 67,
+          "solar_pct": 33
+        },
+        {
+          "sno": 2,
+          "month": "May-26",
+          "total_ab": 0,
+          "eb_pct": 0,
+          "solar_pct": 0
+        },
+        {
+          "sno": 3,
+          "month": "Jun-26",
+          "total_ab": 0,
+          "eb_pct": 0,
+          "solar_pct": 0
+        },
+        {
+          "sno": 4,
+          "month": "Jul-26",
+          "total_ab": 0,
+          "eb_pct": 0,
+          "solar_pct": 0
+        },
+        {
+          "sno": 5,
+          "month": "Aug-26",
+          "total_ab": 0,
+          "eb_pct": 0,
+          "solar_pct": 0
+        },
+        {
+          "sno": 6,
+          "month": "Sep-26",
+          "total_ab": 0,
+          "eb_pct": 0,
+          "solar_pct": 0
+        },
+        {
+          "sno": 7,
+          "month": "Oct-26",
+          "total_ab": 0,
+          "eb_pct": 0,
+          "solar_pct": 0
+        },
+        {
+          "sno": 8,
+          "month": "Nov-26",
+          "total_ab": 0,
+          "eb_pct": 0,
+          "solar_pct": 0
+        },
+        {
+          "sno": 9,
+          "month": "Dec-26",
+          "total_ab": 0,
+          "eb_pct": 0,
+          "solar_pct": 0
+        },
+        {
+          "sno": 10,
+          "month": "Jan-27",
+          "total_ab": 0,
+          "eb_pct": 0,
+          "solar_pct": 0
+        },
+        {
+          "sno": 11,
+          "month": "Feb-27",
+          "total_ab": 0,
+          "eb_pct": 0,
+          "solar_pct": 0
+        },
+        {
+          "sno": 12,
+          "month": "Mar-27",
+          "total_ab": 0,
+          "eb_pct": 0,
+          "solar_pct": 0
+        }
+      ]
+    },
+    "generation_basis": {
+      "label": "EB Green Energy and Solar Power percentage in terms of total solar generation",
+      "records": [
+        {
+          "sno": 1,
+          "month": "Apr-26",
+          "total_ab": 85000,
+          "eb_pct": 59,
+          "solar_pct": 41
+        },
+        {
+          "sno": 2,
+          "month": "May-26",
+          "total_ab": 0,
+          "eb_pct": 0,
+          "solar_pct": 0
+        },
+        {
+          "sno": 3,
+          "month": "Jun-26",
+          "total_ab": 0,
+          "eb_pct": 0,
+          "solar_pct": 0
+        },
+        {
+          "sno": 4,
+          "month": "Jul-26",
+          "total_ab": 0,
+          "eb_pct": 0,
+          "solar_pct": 0
+        },
+        {
+          "sno": 5,
+          "month": "Aug-26",
+          "total_ab": 0,
+          "eb_pct": 0,
+          "solar_pct": 0
+        },
+        {
+          "sno": 6,
+          "month": "Sep-26",
+          "total_ab": 0,
+          "eb_pct": 0,
+          "solar_pct": 0
+        },
+        {
+          "sno": 7,
+          "month": "Oct-26",
+          "total_ab": 0,
+          "eb_pct": 0,
+          "solar_pct": 0
+        },
+        {
+          "sno": 8,
+          "month": "Nov-26",
+          "total_ab": 0,
+          "eb_pct": 0,
+          "solar_pct": 0
+        },
+        {
+          "sno": 9,
+          "month": "Dec-26",
+          "total_ab": 0,
+          "eb_pct": 0,
+          "solar_pct": 0
+        },
+        {
+          "sno": 10,
+          "month": "Jan-27",
+          "total_ab": 0,
+          "eb_pct": 0,
+          "solar_pct": 0
+        },
+        {
+          "sno": 11,
+          "month": "Feb-27",
+          "total_ab": 0,
+          "eb_pct": 0,
+          "solar_pct": 0
+        },
+        {
+          "sno": 12,
+          "month": "Mar-27",
+          "total_ab": 0,
+          "eb_pct": 0,
+          "solar_pct": 0
+        }
+      ]
+    }
+  }
+}

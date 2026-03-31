@@ -1,0 +1,278 @@
+{
+  "2024-25": {
+    "year": "2024-25",
+    "label": "Water Consumption",
+    "unit": "KL",
+    "records": [
+      {
+        "sno": 1,
+        "month": "Apr-24",
+        "consumption_kl": 0,
+        "source": "",
+        "remarks": ""
+      },
+      {
+        "sno": 2,
+        "month": "May-24",
+        "consumption_kl": 0,
+        "source": "",
+        "remarks": ""
+      },
+      {
+        "sno": 3,
+        "month": "Jun-24",
+        "consumption_kl": 0,
+        "source": "",
+        "remarks": ""
+      },
+      {
+        "sno": 4,
+        "month": "Jul-24",
+        "consumption_kl": 0,
+        "source": "",
+        "remarks": ""
+      },
+      {
+        "sno": 5,
+        "month": "Aug-24",
+        "consumption_kl": 0,
+        "source": "",
+        "remarks": ""
+      },
+      {
+        "sno": 6,
+        "month": "Sep-24",
+        "consumption_kl": 0,
+        "source": "",
+        "remarks": ""
+      },
+      {
+        "sno": 7,
+        "month": "Oct-24",
+        "consumption_kl": 0,
+        "source": "",
+        "remarks": ""
+      },
+      {
+        "sno": 8,
+        "month": "Nov-24",
+        "consumption_kl": 0,
+        "source": "",
+        "remarks": ""
+      },
+      {
+        "sno": 9,
+        "month": "Dec-24",
+        "consumption_kl": 0,
+        "source": "",
+        "remarks": ""
+      },
+      {
+        "sno": 10,
+        "month": "Jan-25",
+        "consumption_kl": 0,
+        "source": "",
+        "remarks": ""
+      },
+      {
+        "sno": 11,
+        "month": "Feb-25",
+        "consumption_kl": 0,
+        "source": "",
+        "remarks": ""
+      },
+      {
+        "sno": 12,
+        "month": "Mar-25",
+        "consumption_kl": 0,
+        "source": "",
+        "remarks": ""
+      }
+    ],
+    "total_kl": 0
+  },
+  "2025-26": {
+    "year": "2025-26",
+    "label": "Water Consumption",
+    "unit": "KL",
+    "records": [
+      {
+        "sno": 1,
+        "month": "Apr-25",
+        "consumption_kl": 0,
+        "source": "Municipal + Bore Well",
+        "remarks": ""
+      },
+      {
+        "sno": 2,
+        "month": "May-25",
+        "consumption_kl": 0,
+        "source": "Municipal + Bore Well",
+        "remarks": ""
+      },
+      {
+        "sno": 3,
+        "month": "Jun-25",
+        "consumption_kl": 0,
+        "source": "Municipal + Bore Well",
+        "remarks": ""
+      },
+      {
+        "sno": 4,
+        "month": "Jul-25",
+        "consumption_kl": 0,
+        "source": "Municipal + Bore Well",
+        "remarks": ""
+      },
+      {
+        "sno": 5,
+        "month": "Aug-25",
+        "consumption_kl": 0,
+        "source": "Municipal + Bore Well",
+        "remarks": ""
+      },
+      {
+        "sno": 6,
+        "month": "Sep-25",
+        "consumption_kl": 0,
+        "source": "Municipal + Bore Well",
+        "remarks": ""
+      },
+      {
+        "sno": 7,
+        "month": "Oct-25",
+        "consumption_kl": 0,
+        "source": "Municipal + Bore Well",
+        "remarks": ""
+      },
+      {
+        "sno": 8,
+        "month": "Nov-25",
+        "consumption_kl": 0,
+        "source": "Municipal + Bore Well",
+        "remarks": ""
+      },
+      {
+        "sno": 9,
+        "month": "Dec-25",
+        "consumption_kl": 0,
+        "source": "Municipal + Bore Well",
+        "remarks": ""
+      },
+      {
+        "sno": 10,
+        "month": "Jan-26",
+        "consumption_kl": 0,
+        "source": "Municipal + Bore Well",
+        "remarks": ""
+      },
+      {
+        "sno": 11,
+        "month": "Feb-26",
+        "consumption_kl": 0,
+        "source": "Municipal + Bore Well",
+        "remarks": ""
+      },
+      {
+        "sno": 12,
+        "month": "Mar-26",
+        "consumption_kl": 0,
+        "source": "Municipal",
+        "remarks": ""
+      }
+    ],
+    "total_kl": 0
+  },
+  "2026-27": {
+    "year": "2026-27",
+    "label": "Water Consumption",
+    "unit": "KL",
+    "records": [
+      {
+        "sno": 1,
+        "month": "Apr-26",
+        "consumption_kl": 0,
+        "source": "",
+        "remarks": ""
+      },
+      {
+        "sno": 2,
+        "month": "May-26",
+        "consumption_kl": 0,
+        "source": "",
+        "remarks": ""
+      },
+      {
+        "sno": 3,
+        "month": "Jun-26",
+        "consumption_kl": 0,
+        "source": "",
+        "remarks": ""
+      },
+      {
+        "sno": 4,
+        "month": "Jul-26",
+        "consumption_kl": 0,
+        "source": "",
+        "remarks": ""
+      },
+      {
+        "sno": 5,
+        "month": "Aug-26",
+        "consumption_kl": 0,
+        "source": "",
+        "remarks": ""
+      },
+      {
+        "sno": 6,
+        "month": "Sep-26",
+        "consumption_kl": 0,
+        "source": "",
+        "remarks": ""
+      },
+      {
+        "sno": 7,
+        "month": "Oct-26",
+        "consumption_kl": 0,
+        "source": "",
+        "remarks": ""
+      },
+      {
+        "sno": 8,
+        "month": "Nov-26",
+        "consumption_kl": 0,
+        "source": "",
+        "remarks": ""
+      },
+      {
+        "sno": 9,
+        "month": "Dec-26",
+        "consumption_kl": 0,
+        "source": "",
+        "remarks": ""
+      },
+      {
+        "sno": 10,
+        "month": "Jan-27",
+        "consumption_kl": 0,
+        "source": "",
+        "remarks": ""
+      },
+      {
+        "sno": 11,
+        "month": "Feb-27",
+        "consumption_kl": 0,
+        "source": "",
+        "remarks": ""
+      },
+      {
+        "sno": 12,
+        "month": "Mar-27",
+        "consumption_kl": 0,
+        "source": "",
+        "remarks": ""
+      }
+    ],
+    "total_kl": 0
+  }
+}

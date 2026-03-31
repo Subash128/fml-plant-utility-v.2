@@ -1,0 +1,242 @@
+{
+  "2024-25": {
+    "year": "2024-25",
+    "label": "TNEB Power Consumption",
+    "unit": "kWh",
+    "records": [
+      {
+        "sno": 1,
+        "month": "Apr-24",
+        "monthly_kwh": 0,
+        "remarks": ""
+      },
+      {
+        "sno": 2,
+        "month": "May-24",
+        "monthly_kwh": 0,
+        "remarks": ""
+      },
+      {
+        "sno": 3,
+        "month": "Jun-24",
+        "monthly_kwh": 0,
+        "remarks": ""
+      },
+      {
+        "sno": 4,
+        "month": "Jul-24",
+        "monthly_kwh": 0,
+        "remarks": ""
+      },
+      {
+        "sno": 5,
+        "month": "Aug-24",
+        "monthly_kwh": 0,
+        "remarks": ""
+      },
+      {
+        "sno": 6,
+        "month": "Sep-24",
+        "monthly_kwh": 0,
+        "remarks": ""
+      },
+      {
+        "sno": 7,
+        "month": "Oct-24",
+        "monthly_kwh": 0,
+        "remarks": ""
+      },
+      {
+        "sno": 8,
+        "month": "Nov-24",
+        "monthly_kwh": 0,
+        "remarks": ""
+      },
+      {
+        "sno": 9,
+        "month": "Dec-24",
+        "monthly_kwh": 0,
+        "remarks": ""
+      },
+      {
+        "sno": 10,
+        "month": "Jan-25",
+        "monthly_kwh": 0,
+        "remarks": ""
+      },
+      {
+        "sno": 11,
+        "month": "Feb-25",
+        "monthly_kwh": 0,
+        "remarks": ""
+      },
+      {
+        "sno": 12,
+        "month": "Mar-25",
+        "monthly_kwh": 0,
+        "remarks": ""
+      }
+    ],
+    "total_kwh": 0
+  },
+  "2025-26": {
+    "year": "2025-26",
+    "label": "TNEB Power Consumption",
+    "unit": "kWh",
+    "records": [
+      {
+        "sno": 1,
+        "month": "Apr-25",
+        "monthly_kwh": 28978,
+        "remarks": ""
+      },
+      {
+        "sno": 2,
+        "month": "May-25",
+        "monthly_kwh": 32553,
+        "remarks": ""
+      },
+      {
+        "sno": 3,
+        "month": "Jun-25",
+        "monthly_kwh": 37141,
+        "remarks": ""
+      },
+      {
+        "sno": 4,
+        "month": "Jul-25",
+        "monthly_kwh": 32498,
+        "remarks": ""
+      },
+      {
+        "sno": 5,
+        "month": "Aug-25",
+        "monthly_kwh": 29167,
+        "remarks": ""
+      },
+      {
+        "sno": 6,
+        "month": "Sep-25",
+        "monthly_kwh": 42464,
+        "remarks": ""
+      },
+      {
+        "sno": 7,
+        "month": "Oct-25",
+        "monthly_kwh": 50348,
+        "remarks": "HT Meter is not working. Average billing calculated based on the average taken between Oct 24 to Jan 2025."
+      },
+      {
+        "sno": 8,
+        "month": "Nov-25",
+        "monthly_kwh": 47014,
+        "remarks": "HT Meter is not working. Average billing based on the average billing is calculated and issued from 1.11.2025 to 27.11.2025. From 28.11.2025 to 30.11.2025 billing done based on new HT meter readings."
+      },
+      {
+        "sno": 9,
+        "month": "Dec-25",
+        "monthly_kwh": 39906,
+        "remarks": ""
+      },
+      {
+        "sno": 10,
+        "month": "Jan-26",
+        "monthly_kwh": 33752,
+        "remarks": ""
+      },
+      {
+        "sno": 11,
+        "month": "Feb-26",
+        "monthly_kwh": 31519,
+        "remarks": ""
+      },
+      {
+        "sno": 12,
+        "month": "Mar-26",
+        "monthly_kwh": 0,
+        "remarks": ""
+      }
+    ],
+    "total_kwh": 405340
+  },
+  "2026-27": {
+    "year": "2026-27",
+    "label": "TNEB Power Consumption",
+    "unit": "kWh",
+    "records": [
+      {
+        "sno": 1,
+        "month": "Apr-26",
+        "monthly_kwh": 50000,
+        "remarks": ""
+      },
+      {
+        "sno": 2,
+        "month": "May-26",
+        "monthly_kwh": 0,
+        "remarks": ""
+      },
+      {
+        "sno": 3,
+        "month": "Jun-26",
+        "monthly_kwh": 0,
+        "remarks": ""
+      },
+      {
+        "sno": 4,
+        "month": "Jul-26",
+        "monthly_kwh": 0,
+        "remarks": ""
+      },
+      {
+        "sno": 5,
+        "month": "Aug-26",
+        "monthly_kwh": 0,
+        "remarks": ""
+      },
+      {
+        "sno": 6,
+        "month": "Sep-26",
+        "monthly_kwh": 0,
+        "remarks": ""
+      },
+      {
+        "sno": 7,
+        "month": "Oct-26",
+        "monthly_kwh": 0,
+        "remarks": ""
+      },
+      {
+        "sno": 8,
+        "month": "Nov-26",
+        "monthly_kwh": 0,
+        "remarks": ""
+      },
+      {
+        "sno": 9,
+        "month": "Dec-26",
+        "monthly_kwh": 0,
+        "remarks": ""
+      },
+      {
+        "sno": 10,
+        "month": "Jan-27",
+        "monthly_kwh": 0,
+        "remarks": ""
+      },
+      {
+        "sno": 11,
+        "month": "Feb-27",
+        "monthly_kwh": 0,
+        "remarks": ""
+      },
+      {
+        "sno": 12,
+        "month": "Mar-27",
+        "monthly_kwh": 0,
+        "remarks": ""
+      }
+    ],
+    "total_kwh": 50000
+  }
+}

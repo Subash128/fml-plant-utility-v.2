@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Force Motors Plant Utility Dashboard – Executive Overview">
+    <title>Dashboard | Force Motors Plant Utility</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+
+<body>
+    <div class="bg-grid"></div>
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-brand">
+                    <div class="brand-icon" style="background: transparent;">
+                        <img src="/img/force-motors-logo.svg" alt="FM" style="width: 100%; height: 100%; object-fit: contain;">
+                    </div>
+                    <div class="brand-text">
+                        <h2>Force Motors</h2>
+                        <span>Plant Dashboard</span>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">Overview</div>
+                    <a class="nav-item active" data-section="overview" onclick="showSection('overview')">
+                        <span class="nav-icon">📊</span> Dashboard Overview
+                    </a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Utilities</div>
+                    <a class="nav-item" data-section="electricity" onclick="showSection('electricity')">
+                        <span class="nav-icon">⚡</span> Electricity (TNEB)
+                    </a>
+                    <a class="nav-item" data-section="solar" onclick="showSection('solar')">
+                        <span class="nav-icon">☀️</span> Solar Power
+                    </a>
+                    <a class="nav-item" data-section="water" onclick="showSection('water')">
+                        <span class="nav-icon">💧</span> Water Consumption
+                    </a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Analysis</div>
+                    <a class="nav-item" data-section="comparison" onclick="showSection('comparison')">
+                        <span class="nav-icon">📈</span> EB vs Solar Analysis
+                    </a>
+                    <a class="nav-item" data-section="tables" onclick="showSection('tables')">
+                        <span class="nav-icon">📋</span> Data Tables
+                    </a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-item" style="cursor:default; margin-top:10px;">
+                        <span class="nav-icon">🕒</span> <span id="clockWidget" style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem;">--:--:--</span>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar" id="userAvatar">AD</div>
+                    <div class="user-details">
+                        <div class="user-name" id="userName">Admin</div>
+                        <div class="user-role" id="userRole">Management</div>
+                    </div>
+                </div>
+                <button class="theme-toggle" onclick="toggleTheme()">
+                    <span class="theme-icon">☀️</span>
+                    <span class="theme-label">Light Mode</span>
+                </button>
+                <button class="btn btn-secondary btn-sm btn-block" onclick="showPasswordChangeModal()" style="margin-bottom:6px;">🔐 Change Password</button>
+                <button class="btn btn-danger btn-sm btn-block" id="logoutBtn">🚪 Sign Out</button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Page Header -->
+            <div class="page-header">
+                <div>
+                    <h1>🏭 Plant Utility Dashboard</h1>
+                    <div class="page-meta">Engine Assembly Plant, Chennai</div>
+                </div>
+                <div style="display:flex;gap:10px;align-items:center;">
+                    <div class="header-badge">
+                        <div class="live-dot"></div> Live Data
+                    </div>
+                    <button class="btn btn-secondary btn-sm" onclick="window.print()">🖨️ Print</button>
+                </div>
+            </div>
+
+            <!-- ===================== OVERVIEW SECTION ===================== -->
+            <section id="sec-overview">
+                <!-- KPI Cards -->
+                <div class="kpi-grid" id="kpiGrid">
+                    <div class="kpi-card green">
+                        <div class="kpi-header">
+                            <span class="kpi-label">Total TNEB Consumption</span>
+                            <div class="kpi-icon">⚡</div>
+                        </div>
+                        <div class="kpi-value" id="kpi-tneb">0</div>
+                        <div class="kpi-unit">kWh</div>
+                    </div>
+                    <div class="kpi-card blue">
+                        <div class="kpi-header">
+                            <span class="kpi-label">Total Solar Generation</span>
+                            <div class="kpi-icon">☀️</div>
+                        </div>
+                        <div class="kpi-value" id="kpi-solar-gen">0</div>
+                        <div class="kpi-unit">kWh</div>
+                    </div>
+                    <div class="kpi-card purple">
+                        <div class="kpi-header">
+                            <span class="kpi-label">Solar Export to TNEB</span>
+                            <div class="kpi-icon">📤</div>
+                        </div>
+                        <div class="kpi-value" id="kpi-solar-export">0</div>
+                        <div class="kpi-unit">kWh Exported</div>
+                    </div>
+                    <div class="kpi-card cyan">
+                        <div class="kpi-header">
+                            <span class="kpi-label">Solar Import (In-Plant)</span>
+                            <div class="kpi-icon">📥</div>
+                        </div>
+                        <div class="kpi-value" id="kpi-solar-import">0</div>
+                        <div class="kpi-unit">kWh Used In Premises</div>
+                    </div>
+                    <div class="kpi-card yellow">
+                        <div class="kpi-header">
+                            <span class="kpi-label">Green Energy Share</span>
+                            <div class="kpi-icon">🌿</div>
+                        </div>
+                        <div class="kpi-value" id="kpi-green-pct">0%</div>
+                        <div class="kpi-unit">Solar % of Total Consumption</div>
+                    </div>
+                    <div class="kpi-card red">
+                        <div class="kpi-header">
+                            <span class="kpi-label">Water Consumption</span>
+                            <div class="kpi-icon">💧</div>
+                        </div>
+                        <div class="kpi-value" id="kpi-water">0</div>
+                        <div class="kpi-unit">KL</div>
+                    </div>
+                </div>
+
+                <!-- Overview Charts Row 1 -->
+                <div class="charts-grid charts-grid-2">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <div>
+                                <div class="chart-title">⚡ Monthly TNEB Consumption</div>
+                                <div class="chart-subtitle">Electricity from TNEB grid (kWh)</div>
+                            </div>
+                        </div>
+                        <div class="chart-wrapper"><canvas id="chartTnebOverview"></canvas></div>
+                    </div>
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <div>
+                                <div class="chart-title">☀️ Solar Power Generation</div>
+                                <div class="chart-subtitle">Total solar generation per month (kWh)</div>
+                            </div>
+                        </div>
+                        <div class="chart-wrapper"><canvas id="chartSolarOverview"></canvas></div>
+                    </div>
+                </div>
+
+                <!-- Overview Charts Row 2 -->
+                <div class="charts-grid charts-grid-2" style="margin-top:0">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <div>
+                                <div class="chart-title">📊 EB vs Solar Share (Consumption)</div>
+                                <div class="chart-subtitle">Power source mix for plant consumption</div>
+                            </div>
+                        </div>
+                        <div class="chart-wrapper"><canvas id="chartPctOverview"></canvas></div>
+                    </div>
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <div>
+                                <div class="chart-title">💧 Water Consumption Trend</div>
+                                <div class="chart-subtitle">Monthly water usage (KL)</div>
+                            </div>
+                        </div>
+                        <div class="chart-wrapper"><canvas id="chartWaterOverview"></canvas></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================== ELECTRICITY SECTION ===================== -->
+            <section id="sec-electricity" style="display:none;">
+                <div class="section-title" id="electricity-title">⚡ TNEB Electricity Consumption – FY 2025-26</div>
+                <div class="kpi-grid" style="grid-template-columns:repeat(3,1fr);">
+                    <div class="kpi-card green">
+                        <div class="kpi-header"><span class="kpi-label">Total Consumption</span>
+                            <div class="kpi-icon">⚡</div>
+                        </div>
+                        <div class="kpi-value" id="kpi-tneb2">0</div>
+                        <div class="kpi-unit">kWh</div>
+                    </div>
+                    <div class="kpi-card blue">
+                        <div class="kpi-header"><span class="kpi-label">Monthly Average</span>
+                            <div class="kpi-icon">📊</div>
+                        </div>
+                        <div class="kpi-value" id="kpi-tneb-avg">0</div>
+                        <div class="kpi-unit">kWh / month</div>
+                    </div>
+                    <div class="kpi-card yellow">
+                        <div class="kpi-header"><span class="kpi-label">Peak Month</span>
+                            <div class="kpi-icon">📈</div>
+                        </div>
+                        <div class="kpi-value" id="kpi-tneb-peak" style="font-size:1.2rem;">-</div>
+                        <div class="kpi-unit" id="kpi-tneb-peak-val">-</div>
+                    </div>
+                </div>
+                <div class="charts-grid charts-grid-full">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <div>
+                                <div class="chart-title">Monthly TNEB Power Consumption</div>
+                            </div>
+                        </div>
+                        <div class="chart-wrapper"><canvas id="chartTnebFull"></canvas></div>
+                    </div>
+                </div>
+                <!-- TNEB Data Table -->
+                <div class="table-card">
+                    <div class="table-header">
+                        <h3>📋 TNEB Consumption Data</h3>
+                        <button class="btn btn-secondary btn-sm" onclick="exportTnebCSV()">📥 Export CSV</button>
+                    </div>
+                    <div class="table-scroll">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>S.No</th>
+                                    <th>Month</th>
+                                    <th>Monthly kWh</th>
+                                    <th>Remarks</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tableTneb"></tbody>
+                            <tfoot id="tableTnebFoot"></tfoot>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================== SOLAR SECTION ===================== -->
+            <section id="sec-solar" style="display:none;">
+                <div class="section-title" id="solar-title">☀️ Solar Power Generation – FY 2025-26</div>
+                <div class="kpi-grid" style="grid-template-columns:repeat(4,1fr);">
+                    <div class="kpi-card blue">
+                        <div class="kpi-header"><span class="kpi-label">Total Generation</span>
+                            <div class="kpi-icon">☀️</div>
+                        </div>
+                        <div class="kpi-value" id="kpi-solar-gen2">0</div>
+                        <div class="kpi-unit">kWh</div>
+                    </div>
+                    <div class="kpi-card cyan">
+                        <div class="kpi-header"><span class="kpi-label">Import (In-Plant)</span>
+                            <div class="kpi-icon">📥</div>
+                        </div>
+                        <div class="kpi-value" id="kpi-solar-imp2">0</div>
+                        <div class="kpi-unit">kWh</div>
+                    </div>
+                    <div class="kpi-card purple">
+                        <div class="kpi-header"><span class="kpi-label">Export to TNEB</span>
+                            <div class="kpi-icon">📤</div>
+                        </div>
+                        <div class="kpi-value" id="kpi-solar-exp2">0</div>
+                        <div class="kpi-unit">kWh</div>
+                    </div>
+                    <div class="kpi-card yellow">
+                        <div class="kpi-header"><span class="kpi-label">Export Ratio</span>
+                            <div class="kpi-icon">📊</div>
+                        </div>
+                        <div class="kpi-value" id="kpi-solar-ratio">0%</div>
+                        <div class="kpi-unit">% of generation exported</div>
+                    </div>
+                </div>
+                <div class="charts-grid charts-grid-2">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <div>
+                                <div class="chart-title">Solar Import vs Export (kWh)</div>
+                            </div>
+                        </div>
+                        <div class="chart-wrapper"><canvas id="chartSolarImpExp"></canvas></div>
+                    </div>
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <div>
+                                <div class="chart-title">Total Solar Generation Trend</div>
+                            </div>
+                        </div>
+                        <div class="chart-wrapper"><canvas id="chartSolarGenTrend"></canvas></div>
+                    </div>
+                </div>
+                <div class="table-card">
+                    <div class="table-header">
+                        <h3>📋 Solar Generation Data</h3>
+                        <button class="btn btn-secondary btn-sm" onclick="exportSolarCSV()">📥 Export CSV</button>
+                    </div>
+                    <div class="table-scroll">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>S.No</th>
+                                    <th>Month</th>
+                                    <th>Import kWh</th>
+                                    <th>Export kWh</th>
+                                    <th>Total Gen kWh</th>
+                                    <th>Remarks</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tableSolar"></tbody>
+                            <tfoot id="tableSolarFoot"></tfoot>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================== WATER SECTION ===================== -->
+            <section id="sec-water" style="display:none;">
+                <div class="section-title" id="water-title">💧 Water Consumption – FY 2025-26</div>
+                <div class="kpi-grid" style="grid-template-columns:repeat(3,1fr);">
+                    <div class="kpi-card blue">
+                        <div class="kpi-header"><span class="kpi-label">Total Water Used</span>
+                            <div class="kpi-icon">💧</div>
+                        </div>
+                        <div class="kpi-value" id="kpi-water2">0</div>
+                        <div class="kpi-unit">KL</div>
+                    </div>
+                    <div class="kpi-card cyan">
+                        <div class="kpi-header"><span class="kpi-label">Monthly Average</span>
+                            <div class="kpi-icon">📊</div>
+                        </div>
+                        <div class="kpi-value" id="kpi-water-avg">0</div>
+                        <div class="kpi-unit">KL / month</div>
+                    </div>
+                    <div class="kpi-card green">
+                        <div class="kpi-header"><span class="kpi-label">Peak Month</span>
+                            <div class="kpi-icon">📈</div>
+                        </div>
+                        <div class="kpi-value" id="kpi-water-peak" style="font-size:1.2rem;">-</div>
+                        <div class="kpi-unit" id="kpi-water-peak-val">-</div>
+                    </div>
+                </div>
+                <div class="charts-grid charts-grid-full">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <div>
+                                <div class="chart-title">Monthly Water Consumption (KL)</div>
+                            </div>
+                        </div>
+                        <div class="chart-wrapper"><canvas id="chartWaterFull"></canvas></div>
+                    </div>
+                </div>
+                <div class="table-card">
+                    <div class="table-header">
+                        <h3>📋 Water Consumption Data</h3>
+                        <button class="btn btn-secondary btn-sm" onclick="exportWaterCSV()">📥 Export CSV</button>
+                    </div>
+                    <div class="table-scroll">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>S.No</th>
+                                    <th>Month</th>
+                                    <th>Consumption KL</th>
+                                    <th>Source</th>
+                                    <th>Remarks</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tableWater"></tbody>
+                            <tfoot id="tableWaterFoot"></tfoot>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================== COMPARISON SECTION ===================== -->
+            <section id="sec-comparison" style="display:none;">
+                <div class="section-title" id="comparison-title">📈 EB vs Solar Power Analysis – FY 2025-26</div>
+                <div class="charts-grid charts-grid-2">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <div>
+                                <div class="chart-title">EB% vs Solar% (Consumption Basis)</div>
+                                <div class="chart-subtitle">Share of total plant consumption from each source</div>
+                            </div>
+                        </div>
+                        <div class="chart-wrapper"><canvas id="chartPctConsumption"></canvas></div>
+                    </div>
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <div>
+                                <div class="chart-title">EB% vs Solar% (Generation Basis)</div>
+                                <div class="chart-subtitle">Share based on total solar generation capacity</div>
+                            </div>
+                        </div>
+                        <div class="chart-wrapper"><canvas id="chartPctGeneration"></canvas></div>
+                    </div>
+                </div>
+                <div class="charts-grid charts-grid-2" style="margin-top:0">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <div>
+                                <div class="chart-title">Total Power (A+B) – Monthly Trend</div>
+                                <div class="chart-subtitle">Combined consumption basis total kWh</div>
+                            </div>
+                        </div>
+                        <div class="chart-wrapper"><canvas id="chartTotalAB"></canvas></div>
+                    </div>
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <div>
+                                <div class="chart-title">Average EB vs Solar (Pie)</div>
+                                <div class="chart-subtitle">Year-to-date average power mix</div>
+                            </div>
+                        </div>
+                        <div class="chart-wrapper"><canvas id="chartPieMix"></canvas></div>
+                    </div>
+                </div>
+
+                <div class="table-card">
+                    <div class="table-header">
+                        <h3>📋 Consumption Basis Percentages</h3>
+                        <button class="btn btn-secondary btn-sm" onclick="exportPctCSV('consumption')">📥 Export
+                            CSV</button>
+                    </div>
+                    <div class="table-scroll">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>S.No</th>
+                                    <th>Month</th>
+                                    <th>Total A+B (kWh)</th>
+                                    <th>EB %</th>
+                                    <th>Solar %</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tablePctConsumption"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="table-card">
+                    <div class="table-header">
+                        <h3>📋 Generation Basis Percentages</h3>
+                        <button class="btn btn-secondary btn-sm" onclick="exportPctCSV('generation')">📥 Export
+                            CSV</button>
+                    </div>
+                    <div class="table-scroll">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>S.No</th>
+                                    <th>Month</th>
+                                    <th>Total A+B (kWh)</th>
+                                    <th>EB %</th>
+                                    <th>Solar %</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tablePctGeneration"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================== TABLES SECTION ===================== -->
+            <section id="sec-tables" style="display:none;">
+                <div class="section-title" id="tables-title">📋 All Data Tables – FY 2025-26</div>
+
+                <div class="tabs">
+                    <button class="tab-btn active" data-tab="tab-all-tneb">⚡ TNEB Data</button>
+                    <button class="tab-btn" data-tab="tab-all-solar">☀️ Solar Data</button>
+                    <button class="tab-btn" data-tab="tab-all-water">💧 Water Data</button>
+                    <button class="tab-btn" data-tab="tab-all-pct">📊 Percentages</button>
+                </div>
+
+                <div class="tab-content active" id="tab-all-tneb">
+                    <div class="table-card">
+                        <div class="table-header">
+                            <h3>TNEB Power Consumption 2025-26</h3>
+                            <button class="btn btn-secondary btn-sm" onclick="exportTnebCSV()">📥 Export CSV</button>
+                        </div>
+                        <div class="table-scroll">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>S.No</th>
+                                        <th>Month</th>
+                                        <th>Monthly kWh</th>
+                                        <th>Remarks</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tableTnebAll"></tbody>
+                                <tfoot id="tableTnebAllFoot"></tfoot>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="tab-all-solar">
+                    <div class="table-card">
+                        <div class="table-header">
+                            <h3>Solar Power Generation 2025-26</h3>
+                            <button class="btn btn-secondary btn-sm" onclick="exportSolarCSV()">📥 Export CSV</button>
+                        </div>
+                        <div class="table-scroll">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>S.No</th>
+                                        <th>Month</th>
+                                        <th>Import kWh</th>
+                                        <th>Export kWh</th>
+                                        <th>Total Gen kWh</th>
+                                        <th>Remarks</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tableSolarAll"></tbody>
+                                <tfoot id="tableSolarAllFoot"></tfoot>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="tab-all-water">
+                    <div class="table-card">
+                        <div class="table-header">
+                            <h3>Water Consumption 2025-26</h3>
+                            <button class="btn btn-secondary btn-sm" onclick="exportWaterCSV()">📥 Export CSV</button>
+                        </div>
+                        <div class="table-scroll">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>S.No</th>
+                                        <th>Month</th>
+                                        <th>Consumption KL</th>
+                                        <th>Source</th>
+                                        <th>Remarks</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tableWaterAll"></tbody>
+                                <tfoot id="tableWaterAllFoot"></tfoot>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="tab-all-pct">
+                    <div class="table-card" style="margin-bottom:20px;">
+                        <div class="table-header">
+                            <h3>Consumption Basis %</h3>
+                        </div>
+                        <div class="table-scroll">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>S.No</th>
+                                        <th>Month</th>
+                                        <th>Total A+B</th>
+                                        <th>EB %</th>
+                                        <th>Solar %</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tablePctConsAll"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="table-card">
+                        <div class="table-header">
+                            <h3>Generation Basis %</h3>
+                        </div>
+                        <div class="table-scroll">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>S.No</th>
+                                        <th>Month</th>
+                                        <th>Total A+B</th>
+                                        <th>EB %</th>
+                                        <th>Solar %</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tablePctGenAll"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="/js/app.js"></script>
+    <script src="/js/dashboard.js"></script>
+</body>
+
+</html>

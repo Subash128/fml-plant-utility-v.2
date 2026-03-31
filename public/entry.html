@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Force Motors Plant – Data Entry Portal">
+    <title>Data Entry | Force Motors Plant Utility</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <div class="bg-grid"></div>
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-brand">
+                    <div class="brand-icon" style="background: transparent;">
+                        <img src="/img/force-motors-logo.svg" alt="FM" style="width: 100%; height: 100%; object-fit: contain;">
+                    </div>
+                    <div class="brand-text">
+                        <h2>Force Motors</h2>
+                        <span>Data Entry Portal</span>
+                    </div>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">Data Entry</div>
+                    <a class="nav-item active" data-section="tneb" onclick="showEntrySection('tneb')">
+                        <span class="nav-icon">⚡</span> TNEB Power
+                    </a>
+                    <a class="nav-item" data-section="solar" onclick="showEntrySection('solar')">
+                        <span class="nav-icon">☀️</span> Solar Power
+                    </a>
+                    <a class="nav-item" data-section="water" onclick="showEntrySection('water')">
+                        <span class="nav-icon">💧</span> Water
+                    </a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Records</div>
+                    <a class="nav-item" data-section="records" onclick="showEntrySection('records')">
+                        <span class="nav-icon">📋</span> View All Records
+                    </a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-item" style="cursor:default; margin-top:10px;">
+                        <span class="nav-icon">🕒</span> <span id="clockWidget" style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem;">--:--:--</span>
+                    </div>
+                </div>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar" id="userAvatar">DE</div>
+                    <div class="user-details">
+                        <div class="user-name" id="userName">Data Entry</div>
+                        <div class="user-role" id="userRole">Data Entry</div>
+                    </div>
+                </div>
+                <button class="theme-toggle" onclick="toggleTheme()">
+                    <span class="theme-icon">☀️</span>
+                    <span class="theme-label">Light Mode</span>
+                </button>
+                <button class="btn btn-secondary btn-sm btn-block" onclick="showPasswordChangeModal()" style="margin-bottom:6px;">🔐 Change Password</button>
+                <button class="btn btn-danger btn-sm btn-block" id="logoutBtn">🚪 Sign Out</button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="page-header">
+                <div>
+                    <h1>📝 Data Entry Portal</h1>
+                    <div class="header-meta" id="entry-header-meta">Monthly Utility Data Entry • FY 2025-26</div>
+                </div>
+                <div class="header-badge">
+                    <div class="live-dot"></div> Entry Mode
+                </div>
+            </div>
+
+            <!-- ===================== TNEB ENTRY ===================== -->
+            <section id="sec-tneb">
+                <div class="section-title" id="tneb-section-title">⚡ TNEB Power Consumption Entry</div>
+                <div class="entry-form">
+                    <form id="tnebForm" onsubmit="submitTneb(event)">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="tneb-month">Month</label>
+                                <select id="tneb-month" class="form-control" required></select>
+                            </div>
+                            <div class="form-group">
+                                <label for="tneb-kwh">Monthly kWh</label>
+                                <input type="number" id="tneb-kwh" class="form-control" placeholder="e.g. 32553"
+                                    required min="0" step="0.01">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="tneb-remarks">Remarks (Optional)</label>
+                            <textarea id="tneb-remarks" class="form-control"
+                                placeholder="Any remarks about this month's reading..."></textarea>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary" id="tnebSubmitBtn">💾 Save TNEB Data</button>
+                            <button type="reset" class="btn btn-secondary">🔄 Reset</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Existing TNEB Data -->
+                <div class="table-card">
+                    <div class="table-header">
+                        <h3>📋 Existing TNEB Records</h3>
+                        <span class="badge badge-green fy-badge">FY 2025-26</span>
+                    </div>
+                    <div class="table-scroll">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>S.No</th>
+                                    <th>Month</th>
+                                    <th>Monthly kWh</th>
+                                    <th>Remarks</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tnebRecords"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================== SOLAR ENTRY ===================== -->
+            <section id="sec-solar" style="display:none;">
+                <div class="section-title" id="solar-section-title">☀️ Solar Power Generation Entry</div>
+                <div class="entry-form">
+                    <form id="solarForm" onsubmit="submitSolar(event)">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="solar-month">Month</label>
+                                <select id="solar-month" class="form-control" required></select>
+                            </div>
+                            <div class="form-group">
+                                <label for="solar-import">Monthly Import kWh</label>
+                                <input type="number" id="solar-import" class="form-control" placeholder="e.g. 48366"
+                                    required min="0" step="0.01">
+                            </div>
+                            <div class="form-group">
+                                <label for="solar-export">Monthly Export kWh</label>
+                                <input type="number" id="solar-export" class="form-control" placeholder="e.g. 24792"
+                                    required min="0" step="0.01">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="solar-remarks">Remarks (Optional)</label>
+                            <textarea id="solar-remarks" class="form-control"
+                                placeholder="Any remarks about solar readings..."></textarea>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary" id="solarSubmitBtn">💾 Save Solar
+                                Data</button>
+                            <button type="reset" class="btn btn-secondary">🔄 Reset</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="table-card">
+                    <div class="table-header">
+                        <h3>📋 Existing Solar Records</h3>
+                        <span class="badge badge-blue fy-badge">FY 2025-26</span>
+                    </div>
+                    <div class="table-scroll">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>S.No</th>
+                                    <th>Month</th>
+                                    <th>Import kWh</th>
+                                    <th>Export kWh</th>
+                                    <th>Total Gen</th>
+                                    <th>Remarks</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="solarRecords"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================== WATER ENTRY ===================== -->
+            <section id="sec-water" style="display:none;">
+                <div class="section-title" id="water-section-title">💧 Water Consumption Entry</div>
+                <div class="entry-form">
+                    <form id="waterForm" onsubmit="submitWater(event)">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="water-month">Month</label>
+                                <select id="water-month" class="form-control" required></select>
+                            </div>
+                            <div class="form-group">
+                                <label for="water-kl">Consumption (KL)</label>
+                                <input type="number" id="water-kl" class="form-control" placeholder="e.g. 850" required
+                                    min="0" step="0.01">
+                            </div>
+                            <div class="form-group">
+                                <label for="water-source">Source</label>
+                                <select id="water-source" class="form-control">
+                                    <option value="Municipal + Bore Well">Municipal + Bore Well</option>
+                                    <option value="Municipal">Municipal</option>
+                                    <option value="Bore Well">Bore Well</option>
+                                    <option value="Tanker">Tanker</option>
+                                    <option value="RO Plant">RO Plant</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="water-remarks">Remarks (Optional)</label>
+                            <textarea id="water-remarks" class="form-control"
+                                placeholder="Any remarks about water consumption..."></textarea>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary" id="waterSubmitBtn">💾 Save Water
+                                Data</button>
+                            <button type="reset" class="btn btn-secondary">🔄 Reset</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="table-card">
+                    <div class="table-header">
+                        <h3>📋 Existing Water Records</h3>
+                        <span class="badge badge-yellow fy-badge">FY 2025-26</span>
+                    </div>
+                    <div class="table-scroll">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>S.No</th>
+                                    <th>Month</th>
+                                    <th>Consumption KL</th>
+                                    <th>Source</th>
+                                    <th>Remarks</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="waterRecords"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================== RECORDS VIEW ===================== -->
+            <section id="sec-records" style="display:none;">
+                <div class="section-title" id="records-section-title">📋 All Records – FY 2025-26</div>
+
+                <div class="tabs">
+                    <button class="tab-btn active" data-tab="tab-rec-tneb">⚡ TNEB</button>
+                    <button class="tab-btn" data-tab="tab-rec-solar">☀️ Solar</button>
+                    <button class="tab-btn" data-tab="tab-rec-water">💧 Water</button>
+                </div>
+
+                <div class="tab-content active" id="tab-rec-tneb">
+                    <div class="table-card">
+                        <div class="table-scroll">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>S.No</th>
+                                        <th>Month</th>
+                                        <th>Monthly kWh</th>
+                                        <th>Remarks</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tnebRecordsAll"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-content" id="tab-rec-solar">
+                    <div class="table-card">
+                        <div class="table-scroll">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>S.No</th>
+                                        <th>Month</th>
+                                        <th>Import kWh</th>
+                                        <th>Export kWh</th>
+                                        <th>Total Gen</th>
+                                        <th>Remarks</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="solarRecordsAll"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-content" id="tab-rec-water">
+                    <div class="table-card">
+                        <div class="table-scroll">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>S.No</th>
+                                        <th>Month</th>
+                                        <th>Consumption KL</th>
+                                        <th>Source</th>
+                                        <th>Remarks</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="waterRecordsAll"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="/js/app.js"></script>
+    <script src="/js/entry.js"></script>
+</body>
+
+</html>
